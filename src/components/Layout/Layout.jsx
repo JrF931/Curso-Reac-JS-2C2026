@@ -1,14 +1,12 @@
 import { Outlet } from "react-router-dom";
 import Header from "./Header.jsx";
-import NavBar from "./NavBar.jsx";
 import Footer from "./Footer.jsx";
 
 export default function Layout() {
   return (
-    <div className="app">
+    <div className="d-flex flex-column min-vh-100">
       <Header />
-      <NavBar />
-      <main className="main">
+      <main className="flex-grow-1 container py-4">
         <Outlet />
       </main>
       <Footer />
