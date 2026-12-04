@@ -35,8 +35,10 @@ export function AuthProvider({ children }) {
 
   const logout = () => signOut(auth);
 
+  const isAdmin = user?.uid === import.meta.env.VITE_ADMIN_UID;
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, isAdmin }}>
       {children}
     </AuthContext.Provider>
   );

@@ -5,7 +5,7 @@ import CartWidget from "./CartWidget.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
 
 export default function NavBar() {
-  const { user, logout } = useAuth();
+  const { user, logout, isAdmin } = useAuth();
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -18,7 +18,7 @@ export default function NavBar() {
       <Nav className="me-auto">
         <Nav.Link as={NavLink} to="/" end>Inicio</Nav.Link>
         <Nav.Link as={NavLink} to="/productos">Productos</Nav.Link>
-        {user && (
+        {user && isAdmin && (
           <Nav.Link as={NavLink} to="/admin">
             <FaTools className="me-1" />
             Gestión

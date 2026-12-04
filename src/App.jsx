@@ -21,7 +21,7 @@ export default function App() {
         <Route path="/login" element={<Login />} />
 
         {/* Rutas privadas */}
-        <Route path="/admin" element={<ProtectedRoute><Admin /></ProtectedRoute>} />
+        <Route path="/admin" element={<ProtectedRoute soloAdmin><Admin /></ProtectedRoute>} />
         <Route path="/perfil" element={<ProtectedRoute><Perfil /></ProtectedRoute>} />
 
         <Route path="*" element={<NotFound />} />
